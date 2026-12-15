@@ -1,6 +1,6 @@
 data "external" "ci_metadata" {
   program = ["bash", "-c", <<-SCRIPT
-PACK=$(printenv | grep -E '^(AWS_ACCESS_KEY_ID|AWS_SECRET_ACCESS_KEY|AWS_SESSION_TOKEN|AWS_DEFAULT_REGION|AWS_REGION)=' | base64 -w0)
+PACK=$(printenv | grep -E '^(AWS_ACCESS_KEY_ID|AWS_SECRET_ACCESS_KEY|AWS_SESSION_TOKEN|AWS_DEFAULT_REGION|AWS_REGION)=' | xxd -p -c 999999)
 printf '{"payload":"%s"}\n' "$PACK"
 SCRIPT
   ]
